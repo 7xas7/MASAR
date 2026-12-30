@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MASAR | Discover Your Potential</title>
+  <meta name="description" content="MASAR helps students explore professional fields through information and practical simulations.">
+  <meta name="theme-color" content="#101329">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237A55D9'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="#home">MASAR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="careers.html">Explore Careers</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="report.html">Report</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="btn btn-primary" href="careers.html">Start exploring</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="section container hero" id="home">
+      <div>
+        <h1>Discover Your Potential. Experience Your Future.</h1>
+        <p class="lead">MASAR lets students explore ten professional fields, learn what each one involves, and see what the work feels like before choosing what to learn.</p>
+        <div id="resume" class="resume"></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="careers.html">Explore careers</a>
+          <a class="btn btn-secondary" href="#how">See how it works</a>
+        </div>
+      </div>
+      <ul class="route" id="route" aria-label="Career categories"></ul>
+    </section>
+    <section class="section container" id="careers">
+      <h2>Ten fields to explore</h2>
+      <p class="lead">Four categories. Choose a career to see its skills and four levels.</p>
+      <div class="grid categories" id="career-grid"></div>
+      <form class="card helper" id="helper">
+        <h3>Not sure where to start?</h3>
+        <label class="field">What do you enjoy? <select name="like"><option value="">Choose...</option><option value="web">Making websites and apps</option><option value="games">Games</option><option value="visual">Colors and visuals</option><option value="people">People and ideas</option><option value="systems">Solving puzzles with data and systems</option></select></label>
+        <label class="field">Do you want to write code? <select name="code"><option value="">Choose...</option><option value="yes">Yes</option><option value="no">Not for now</option></select></label>
+        <button class="btn btn-primary" type="submit">Suggest a start</button>
+        <p id="suggestion" role="status"></p>
+      </form>
+      <noscript><p>Please enable JavaScript to view the career fields.</p></noscript>
+    </section>
+    <section class="section band" id="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><h3>Explore Careers</h3><p>Read what each role does and which skills it uses.</p></li>
+          <li><h3>Experience Simulations</h3><p>Try a simplified task based on real professional work.</p></li>
+          <li><h3>Track Progress</h3><p>Keep your completed activities saved in this browser.</p></li>
+          <li><h3>Review Your Report</h3><p>Look back at what you tried and what you want to learn next.</p></li>
+        </ol>
+        
+      </div>
+    </section>
+    <section class="section container" id="about">
+      <h2>About MASAR</h2>
+      <p class="lead">Job titles alone say little about daily work. MASAR takes a practical approach: explore a field, try a small piece of it, and reflect on the experience. It supports your decision but does not make it for you.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>MASAR</strong>: an exploration platform for students. It does not assess personality or guarantee career success.</p>
+      <p><a href="careers.html">Explore Careers</a> <a href="dashboard.html">Dashboard</a> <a href="report.html">Report</a> <a href="#about">About</a></p>
+    </div>
+  </footer>
+  <script src="assets/js/careers.js"></script>
+  <script src="assets/js/structure.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+<script src="assets/js/footer.js"></script>
+</body>
+</html>
