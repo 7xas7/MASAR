@@ -1,0 +1,18 @@
+/* Tablet */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .grid, .steps { grid-template-columns: repeat(2, 1fr); }
+}
+/* Mobile and small tablet navigation (menu collapses only when JS runs) */
+@media (max-width: 800px) {
+  .js .nav-toggle { display: inline-block; }
+  .nav-menu { flex-wrap: wrap; }
+  .js .nav-menu { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 1rem; }
+  .js .nav-menu.open { display: flex; }
+  .js .nav-menu a { display: flex; min-height: 44px; align-items: center; }
+  .js .nav-menu .btn { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .grid, .steps { grid-template-columns: 1fr; }
+  .section { padding-block: 2.5rem; }
+}
