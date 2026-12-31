@@ -12,7 +12,7 @@ const CATALOG = (() => {
   const task = (simId, title, ready = false) => ({ simId, title, ready });
   const career = (category, levels) => ({ category, levels });
   return {
-    frontend: career("Development", [task("frontend-card-v2", "Interactive profile card", true), task("frontend-menu-v2", "Responsive menu", true), task("frontend-gallery-v2", "Filterable gallery", true), task("frontend-login-v2", "Login page", true)]),
+    frontend: career("Development", [task("frontend-card-v3", "Edit a profile card", true), task("frontend-menu-v3", "Edit a responsive menu", true), task("frontend-gallery-v2", "Filterable gallery", true), task("frontend-login-v2", "Login page", true)]),
     uiux: career("Design", [task("uiux-clinic-v1", "Clinic booking review", true), task("uiux-flow-v2", "User flow", true), task("uiux-wireframe-v2", "Wireframe", true), task("uiux-app-v1", "App experience design", true)]),
     marketing: career("Business", [task("marketing-studynest-v1", "Student campaign", true), task("marketing-calendar-v2", "Content calendar", true), task("marketing-reallocate-v1", "Budget reallocation", true), task("marketing-campaign-v1", "Full campaign", true)]),
     security: career("Data and Security", [task("security-phishing-v1", "Phishing response", true), task("security-lab-v1", "Network topology lab", true), task("security-logs-v2", "Log investigation", true), task("security-plan-v2", "Defense plan", true)]),
