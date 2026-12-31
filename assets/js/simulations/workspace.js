@@ -69,9 +69,11 @@ window.addEventListener("message", (e) => { if (e.source === parent && e.data.ke
     ...spec,
     criteria: spec.checks.map((c) => `${c.label} (${c.max})`).join(", ") + ".",
     render(box, simId) {
+      const locked = spec.locked || [];
       const code = { ...spec.starter, ...ProgressStore.getDraft(simId) };
+      locked.forEach((key) => { code[key] = spec.starter[key]; });
       box.innerHTML = `<div class="workspace">
-          <div>${LANGS.map(([key, name]) => `<label class="field">${name}<textarea name="${key}" rows="9" spellcheck="false" autocapitalize="off"></textarea></label>`).join("")}</div>
+          <div>${LANGS.map(([key, name]) => `<label class="field">${name}${locked.includes(key) ? " (ready, read only)" : ""}<textarea name="${key}" rows="9" ${locked.includes(key) ? "readonly" : ""} spellcheck="false" autocapitalize="off"></textarea></label>`).join("")}</div>
           <div>
             <div class="actions">
               <button type="button" class="btn btn-primary" data-run>Run</button>
