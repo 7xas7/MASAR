@@ -1,63 +1,64 @@
 // Frontend Developer: four levels, all using HTML, CSS and JavaScript
 SIMULATIONS.frontend = [
   Workspace({
-    scenario: "Your first task in a web team: finish a small profile card.",
-    objective: "Use HTML for content, CSS for style and JavaScript for behavior.",
-    instructions: "1) Add an h2 with a name. 2) Give the button a background color and a height of at least 44px. 3) Make the button show and hide the details. Press Run to try it.",
-    learn: "Practice HTML headings, CSS selectors and JavaScript click events.",
-    hints: ["CSS property: min-height.", "element.addEventListener('click', ...) runs code on click.", "element.hidden = !element.hidden flips visibility."],
+    scenario: "A profile card is already built, but it has a few problems.",
+    objective: "Read ready HTML and CSS, then edit them.",
+    instructions: "Change only what is there: 1) In the HTML, replace \"Your Name\" with a name. 2) In the CSS, make the button text readable. 3) Make the button at least 44px tall. 4) Make the card fit a phone screen. Press Run to see each change. The JavaScript already works.",
+    learn: "Practice reading HTML elements and changing CSS values.",
+    hints: ["The heading is inside the h2 tags.", "White text needs a dark background.", "Look at the height of the button.", "A fixed width of 500px is wider than a phone. Try max-width: 100%."],
+    locked: ["js"],
     starter: {
-      html: `<div class="card">\n  <!-- Add your heading here -->\n  <p id="details" hidden>I am learning frontend development.</p>\n  <button id="toggle" type="button">Show details</button>\n</div>`,
-      css: `.card { padding: 16px; border: 1px solid #999; }\n\n/* Style the button */`,
-      js: `const button = document.querySelector("#toggle");\nconst details = document.querySelector("#details");\n\n// Show or hide the details on click`
+      html: `<div class="card">\n  <h2>Your Name</h2>\n  <p id="details" hidden>I am learning frontend development.</p>\n  <button id="toggle" type="button">Show details</button>\n</div>`,
+      css: `.card {\n  box-sizing: border-box;\n  width: 500px;\n  padding: 16px;\n  border: 1px solid #999999;\n}\n\nbutton {\n  height: 20px;\n  background: #dddddd;\n  color: #ffffff;\n}`,
+      js: `const button = document.querySelector("#toggle");\nconst details = document.querySelector("#details");\n\nbutton.addEventListener("click", () => {\n  details.hidden = !details.hidden;\n});`
     },
     checks: [
-      { key: "heading", label: "Heading added", max: 25, why: "Headings tell users and screen readers what a section is about." },
-      { key: "style", label: "Button styled and easy to tap", max: 25, why: "CSS controls appearance and touch size." },
-      { key: "show", label: "Click shows the details", max: 25, why: "JavaScript responds to what the user does." },
-      { key: "hide", label: "Second click hides them", max: 25, why: "A toggle must work in both directions." }
+      { key: "name", label: "Heading changed", max: 25, why: "Text content lives in the HTML." },
+      { key: "readable", label: "Readable button text", max: 25, why: "Text needs a contrast of 4.5:1 or more." },
+      { key: "tall", label: "Button easy to tap", max: 25, why: "Touch targets should be at least 44px tall." },
+      { key: "fits", label: "Card fits a phone", max: 25, why: "Fixed widths cause sideways scrolling." }
     ],
     tests(t) {
-      const h = t.$("h2"), b = t.$("#toggle"), d = t.$("#details");
-      const heading = !!h && h.textContent.trim().length > 1;
-      const bg = getComputedStyle(b).backgroundColor;
-      const style = b.getBoundingClientRect().height >= 44 && !["rgb(239, 239, 239)", "rgba(0, 0, 0, 0)"].includes(bg);
-      const before = t.shown(d);
-      b.click(); const show = !before && t.shown(d);
-      b.click(); const hide = show && !t.shown(d);
-      return { heading, style, show, hide };
+      const h = t.$("h2"), b = t.$("#toggle"), card = t.$(".card");
+      const text = h ? h.textContent.trim() : "";
+      return {
+        name: text.length > 1 && text !== "Your Name",
+        readable: !!b && t.shown(b) && t.contrast(b) >= 4.5,
+        tall: !!b && b.getBoundingClientRect().height >= 44,
+        fits: !!card && t.shown(card) && t.fits()
+      };
     }
   }),
   Workspace({
-    scenario: "The club website needs a navigation menu that works on phones and computers.",
-    objective: "Build a responsive menu with a toggle button.",
-    instructions: "Inside nav, put at least 3 links in a ul. Below 600px hide the ul until the Menu button (#menu) is clicked, and update its aria-expanded. From 600px up always show the links.",
-    learn: "Study media queries, classList.toggle and aria-expanded.",
-    hints: ["Hide the list by default, then show it with a class such as .open.", "@media (min-width: 600px) { ul { display: flex; } }", "button.setAttribute('aria-expanded', String(isOpen))"],
+    scenario: "The club website has a menu that is almost finished.",
+    objective: "Edit ready HTML and CSS to make the menu responsive.",
+    instructions: "Change only what is needed: 1) In the HTML, add a third link by copying a list line. 2) In the CSS, hide the list on phones until Menu is clicked. 3) Make the wide-screen rule start at 600px. 4) Make the link color readable. The JavaScript already works.",
+    learn: "Study display, media queries and color contrast.",
+    hints: ["Copy one <li>...</li> line and change its text.", "In the first ul rule, change display: flex to display: none.", "Look at the number inside @media.", "A darker color such as #222222 is easy to read."],
+    locked: ["js"],
     starter: {
-      html: `<nav>\n  <button id="menu" type="button" aria-expanded="false">Menu</button>\n  <!-- Add your list of links -->\n</nav>`,
-      css: `/* Phone styles first, then a media query */`,
-      js: `const button = document.querySelector("#menu");\n\n// Open and close the menu`
+      html: `<nav>\n  <button id="menu" type="button" aria-expanded="false">Menu</button>\n  <ul>\n    <li><a href="#">Home</a></li>\n    <li><a href="#">Activities</a></li>\n  </ul>\n</nav>`,
+      css: `ul {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\nul.open {\n  display: flex;\n}\n\na {\n  color: #bbbbbb;\n}\n\n@media (min-width: 2000px) {\n  #menu { display: none; }\n  ul { display: flex; flex-direction: row; }\n}`,
+      js: `const button = document.querySelector("#menu");\nconst list = document.querySelector("ul");\n\nbutton.addEventListener("click", () => {\n  const isOpen = list.classList.toggle("open");\n  button.setAttribute("aria-expanded", String(isOpen));\n});`
     },
     checks: [
-      { key: "semantic", label: "Semantic list of links", max: 20, why: "A nav with a list is announced correctly by screen readers." },
-      { key: "closed", label: "Closed on phones at first", max: 20, why: "A closed menu leaves room for the content." },
-      { key: "opens", label: "Opens and closes with the button", max: 25, why: "The toggle must be reversible." },
-      { key: "aria", label: "aria-expanded matches the state", max: 15, why: "Assistive technology needs to know whether the menu is open." },
-      { key: "desktop", wide: true, label: "Links always visible on wide screens", max: 20, why: "Wide screens have room, so no toggle is needed." }
+      { key: "links", label: "Third link added", max: 25, why: "Each menu item is a list item with a link." },
+      { key: "phone", label: "Closed on phones, opens with Menu", max: 25, why: "A closed menu leaves room for the content." },
+      { key: "desktop", wide: true, label: "Full menu on wide screens", max: 25, why: "A media query changes the layout when there is room." },
+      { key: "readable", label: "Readable links", max: 25, why: "Light gray on white is hard to read." }
     ],
     tests(t) {
       const links = t.$$("nav ul li a"), b = t.$("#menu");
-      const semantic = links.length >= 3;
-      const anyShown = () => links.some(t.shown);
-      const allShown = () => semantic && links.every(t.shown);
-      const desktop = allShown();
-      const closed = semantic && !anyShown();
-      b.click();
-      const open = closed && allShown(), expanded = b.getAttribute("aria-expanded");
-      b.click();
-      const shut = !anyShown();
-      return { semantic, closed, opens: open && shut, aria: expanded === "true" && b.getAttribute("aria-expanded") === "false", desktop: innerWidth >= 600 && desktop };
+      const all = () => links.length > 0 && links.every(t.shown);
+      const desktop = innerWidth >= 600 && all() && !t.shown(b);
+      const closed = links.length > 0 && !links.some(t.shown);
+      b?.click();
+      return {
+        links: links.length >= 3 && links.every((a) => a.textContent.trim()),
+        phone: closed && all(),
+        desktop,
+        readable: links.length > 0 && links.every((a) => t.contrast(a) >= 4.5)
+      };
     }
   }),
   Workspace({
